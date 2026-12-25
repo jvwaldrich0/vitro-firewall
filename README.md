@@ -65,6 +65,7 @@ You can also close the way out, and let out only what you choose. The rules can 
 ## What it doesn't do
 
 - **Block one program.** nftables knows users and control groups, not programs. A program leaves its group with one command, starts another one, or asks a service to connect for it. A switch that promises that and doesn't hold is worse than none. What you can do is block a port or an address on its way out.
+- What Gufw has and isn't here: slowing down who tries too often (`limit`), a rule for one network card, answering "refused" to who comes in, and its log as a list.
 - Filter between containers, share a connection, or be the firewall of a router.
 - Stop somebody who is already in: a program that you run may do what you may do.
 
