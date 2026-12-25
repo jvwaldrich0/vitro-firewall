@@ -51,9 +51,9 @@ void Client::fetch(bool ask)
     auto *watcher = new QDBusPendingCallWatcher(QDBusConnection::systemBus().asyncCall(message, ask ? 600000 : 20000), this);
     connect(watcher, &QDBusPendingCallWatcher::finished, this, [this, watcher, round, ask] {
         watcher->deleteLater();
-        if (round != m_round) // a later question is on its way
-            return;
         const QDBusPendingReply<QString> reply = *watcher;
+        if (round != m_round && (!ask || reply.isError())) // a later question is on its way. A password takes longer than that
+            return;
         m_known = true;
         m_installed = !reply.isError() || QFile::exists(program);
         if (ask)

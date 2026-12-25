@@ -428,6 +428,10 @@ private Q_SLOTS:
         const QString name = QStringLiteral(APP_ID) + u".Engine"_s;
         m_heard = &heard;
         QVERIFY(b.client(One).connect(name, u"/Engine"_s, name, u"Blocked"_s, this, SLOT(blocked(QDBusMessage))));
+        const QString me = b.client(One).baseService();
+        auto lie = QDBusMessage::createSignal(u"/org/freedesktop/DBus"_s, u"org.freedesktop.DBus"_s, u"NameOwnerChanged"_s);
+        QVERIFY(b.client(Two).send(lie << me << me << QString())); // only the bus knows who left
+        QTest::qWait(100);
         tcp(Home, 22);
         QTRY_VERIFY(!heard.isEmpty());
         QCOMPARE(heard[0], (QVariantList{false, QVariant::fromValue(quint16(22)), u"192.168.88.1"_s, u"lab0"_s}));

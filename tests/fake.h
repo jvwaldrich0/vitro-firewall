@@ -5,9 +5,10 @@
 #include "rules.h"
 #include "stand.h"
 
+#include <QDBusContext>
 #include <QJsonArray>
 
-class Fake : public QObject
+class Fake : public QObject, protected QDBusContext
 {
     Q_OBJECT
     Q_CLASSINFO("D-Bus Interface", "io.github.jvwaldrich0.VitroFirewall.Engine")
@@ -17,6 +18,8 @@ public:
     QString answer = u"trial"_s;
     QStringList asked;
     Fire::Config wanted;
+    bool slow = false; // a password is being typed
+    QDBusMessage typing;
 
     static QDBusConnection bus() { return QDBusConnection::connectToBus(Stand::address(), u"fake"_s); }
     bool come()
@@ -39,6 +42,11 @@ public Q_SLOTS:
     {
         if (ask)
             asked << u"State"_s;
+        if (ask && slow) {
+            setDelayedReply(true);
+            typing = message();
+            return {};
+        }
         return QString::fromUtf8(QJsonDocument(state).toJson());
     }
     QString Apply(const QString &text)

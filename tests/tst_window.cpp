@@ -475,6 +475,20 @@ private Q_SLOTS:
         QVERIFY(g.window->property("editable").toBool());
         fake.say(fake.state); // they changed
         QTRY_VERIFY(!g.window->property("editable").toBool());
+        // the window looks again while the password is typed
+        fake.slow = true;
+        for (const bool right : {false, true}) {
+            fake.typing = {};
+            QVERIFY(g.click(u"Show them…"_s));
+            QTRY_COMPARE(fake.typing.type(), QDBusMessage::MethodCallMessage);
+            g.desk->refresh();
+            QTest::qWait(300);
+            Fake::bus().send(right ? fake.typing.createReply(QString::fromUtf8(QJsonDocument(Fake::on(wanted())).toJson())) : fake.typing.createErrorReply(QDBusError::NoReply, u"late"_s));
+            QTest::qWait(300);
+            QCOMPARE(g.window->property("editable").toBool(), right);
+            QVERIFY(g.desk->now()[u"answers"_s].toBool());
+        }
+        fake.slow = false;
         // what isn't true isn't said
         for (const char *trouble : {"file", "gone", "altered", "left", "<img src=x>"}) {
             fake.say(Fake::on(wanted(), QString::fromLatin1(trouble)));

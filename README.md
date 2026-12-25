@@ -50,7 +50,7 @@ If you like, a notice tells you who was kept out: the port, the address, and the
 
 ## Rules
 
-From the start your rules let in KDE Connect and [Vitro Connect](https://github.com/jvwaldrich0/vitro-connect), the finding of devices (mDNS) and ping, all from the local network at home. Everything else from outside is closed, and everything you begin is open. Blocking counts more than letting in, whatever the order.
+From the start your rules let in KDE Connect and [Vitro Connect](https://github.com/jvwaldrich0/vitro-connect), the finding of devices (mDNS) and ping, all from the local network at home. Everything else from outside is closed, and everything you begin is open. Blocking counts more than letting in, whatever the order. A rule is about new connections: one that already stands may go on until it ends.
 
 A rule is about a known service or a port or range, TCP and UDP, IPv4 and IPv6, in or out. What always works, because the network needs it: connections that you began, neighbours and routers of IPv6, error messages, and DHCP.
 

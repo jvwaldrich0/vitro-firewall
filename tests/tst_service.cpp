@@ -311,6 +311,29 @@ private Q_SLOTS:
         once(22, u"192.168.88.1"_s);
         QCOMPARE(pages.shown, QStringList{u"rules"_s}); // the person blocked it: nothing is asked
         QVERIFY(!fake.asked.contains(u"Apply"_s));
+
+        // the firewall changed between the notice and its button
+        c.rules.pop_back();
+        QJsonObject trial = Fake::on(c), off = Fake::on(c);
+        trial[u"trial"_s] = QJsonObject{{u"left"_s, 20000}, {u"mine"_s, false}, {u"config"_s, trial[u"config"_s]}};
+        off[u"on"_s] = off[u"works"_s] = false;
+        for (const QJsonObject &now : {trial, off}) {
+            notices.all.clear();
+            fake.say(Fake::on(c));
+            Keeper k(Quick);
+            QVERIFY(k.claim());
+            QTRY_VERIFY(state(k)[u"works"_s].toBool());
+            Q_EMIT fake.Blocked(false, 22, u"192.168.88.1"_s, u"lab0"_s);
+            QTRY_COMPARE_WITH_TIMEOUT(notices.all.size(), 1, 8000);
+            fake.say(now);
+            QTRY_VERIFY(state(k).contains(u"trial"_s) || !state(k)[u"on"_s].toBool());
+            fake.asked.clear();
+            notices.press(u"allow"_s);
+            QTRY_COMPARE(notices.all.size(), 2);
+            QVERIFY(notices.all[1].title.contains(u"wasn't changed"_s));
+            QVERIFY(!fake.asked.contains(u"Apply"_s));
+            QDBusConnection::sessionBus().unregisterService(QStringLiteral(APP_ID));
+        }
     }
 
     void strangeEngine() // what it says is read as if a stranger wrote it
