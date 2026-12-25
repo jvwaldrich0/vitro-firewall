@@ -1,0 +1,21 @@
+[Unit]
+Description=Vitro Firewall: tells the desktop whether the firewall works, and who it kept out
+PartOf=graphical-session.target
+After=graphical-session.target
+StartLimitIntervalSec=0
+
+[Service]
+Type=dbus
+BusName=@APP_ID@
+ExecStart=@CMAKE_INSTALL_FULL_BINDIR@/vitro-firewalld
+Restart=always
+RestartSec=2
+Slice=background.slice
+NoNewPrivileges=yes
+# It speaks to the buses and asks the kernel which program has a port. It can't open a socket to the network
+RestrictAddressFamilies=AF_UNIX AF_NETLINK
+MemoryDenyWriteExecute=yes
+UMask=0077
+
+[Install]
+WantedBy=graphical-session.target

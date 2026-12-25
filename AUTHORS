@@ -1,0 +1,12 @@
+Joao V. Waldrich <contact@waldrich.lu>
+
+The look and the window come from the other Vitro apps, by the same author.
+Glyphs from Material Symbols, by Google (Apache-2.0, see LICENSES/material-symbols.txt)
+Used as libraries: Qt (LGPL-3.0), KWindowSystem and KConfig (KDE, LGPL), libnftables (netfilter.org, GPL-2.0), jansson (MIT) and
+libsystemd (LGPL-2.1-or-later).
+
+libnftables allows only version 2 of the GPL. So the part that uses it (engine/ and rules/) is GPL-2.0-or-later, a program of
+its own that the window talks to over D-Bus. All the rest is GPL-3.0-or-later.
+
+What the app does was compared with Gufw (GPL-3.0-or-later). No code of it is here.
+The computer, the networks and the programs in the pictures are invented.

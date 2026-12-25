@@ -1,0 +1,23 @@
+[Desktop Entry]
+Type=Application
+Name=Vitro Firewall
+GenericName=Firewall
+GenericName[es]=Cortafuegos
+GenericName[pt]=Firewall
+Comment=Choose what may reach this computer from the network
+Comment[es]=Elija qué puede llegar a este equipo desde la red
+Comment[pt]=Escolha o que pode chegar a este computador pela rede
+Exec=@CMAKE_INSTALL_FULL_BINDIR@/vitro-firewall
+Icon=@APP_ID@
+Terminal=false
+StartupNotify=true
+StartupWMClass=vitro-firewall
+Categories=Qt;KDE;System;Security;
+Keywords=firewall;nftables;port;network;security;gufw;ufw;vitro;porta;rede;segurança;cortafuegos;puerto;red;seguridad;
+Actions=programs;
+
+[Desktop Action programs]
+Name=What waits for connections
+Name[es]=Lo que espera conexiones
+Name[pt]=O que espera conexões
+Exec=@CMAKE_INSTALL_FULL_BINDIR@/vitro-firewall --page programs

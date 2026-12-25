@@ -1,0 +1,8 @@
+#!/bin/sh
+# Vitro Firewall: NetworkManager says that a network comes or goes, and its interface gets the rules of that network.
+# Whatever happens here, the network comes up.
+case "$2" in
+pre-up|up|down|vpn-up|vpn-down|vpn-pre-up|reapply)
+    [ -e /etc/vitro-firewall/rules.json ] && timeout -k 1 5 @ENGINE_DIR@/vitro-firewall-engine network < /dev/null > /dev/null 2>&1 ;;
+esac
+exit 0

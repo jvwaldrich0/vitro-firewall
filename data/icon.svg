@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f3f46"/><stop offset="1" stop-color="#1c1c1f"/></linearGradient>
+    <linearGradient id="edge" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".34"/><stop offset=".5" stop-color="#fff" stop-opacity=".06"/><stop offset="1" stop-color="#fff" stop-opacity=".1"/></linearGradient>
+    <linearGradient id="live" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4fdc7c"/><stop offset="1" stop-color="#14a348"/></linearGradient>
+    <clipPath id="shield"><path d="M64 25L96 36.500V60C96 80 82.500 96.500 64 103C45.500 96.500 32 80 32 60V36.500Z"/></clipPath>
+  </defs>
+  <rect x="8" y="8" width="112" height="112" rx="27" fill="url(#body)"/>
+  <rect x="8.750" y="8.750" width="110.500" height="110.500" rx="26.250" fill="none" stroke="url(#edge)" stroke-width="1.500"/>
+  <path d="M64 25L96 36.500V60C96 80 82.500 96.500 64 103C45.500 96.500 32 80 32 60V36.500Z" fill="url(#live)"/>
+  <path d="M64 25L96 36.500V60C96 80 82.500 96.500 64 103Z" fill="#fff" fill-opacity=".13"/>
+  <g clip-path="url(#shield)" stroke="#1f1f23" stroke-width="4.500"><path d="M30 46.500H98M30 65H98M30 83.500H98M64 20V46.500M48 46.500V65M80 46.500V65M64 65V83.500M50 83.500V104M78 83.500V104"/></g>
+</svg>

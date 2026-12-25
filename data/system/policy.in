@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE policyconfig PUBLIC "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN"
+ "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
+<policyconfig>
+    <vendor>Vitro</vendor>
+    <vendor_url>https://github.com/jvwaldrich0/vitro-firewall</vendor_url>
+    <icon_name>@APP_ID@</icon_name>
+    <action id="@APP_ID@.on">
+        <description>Turn on the firewall</description>
+        <description xml:lang="pt">Ligar o firewall</description>
+        <description xml:lang="es">Activar el cortafuegos</description>
+        <message>Authentication is required to turn on the firewall</message>
+        <message xml:lang="pt">É preciso autenticar-se para ligar o firewall</message>
+        <message xml:lang="es">Es necesario autenticarse para activar el cortafuegos</message>
+        <defaults><allow_any>auth_admin</allow_any><allow_inactive>auth_admin</allow_inactive><allow_active>auth_admin</allow_active></defaults>
+    </action>
+    <action id="@APP_ID@.change">
+        <description>Change the rules of the firewall</description>
+        <description xml:lang="pt">Mudar as regras do firewall</description>
+        <description xml:lang="es">Cambiar las reglas del cortafuegos</description>
+        <message>Authentication is required to change what the firewall lets in</message>
+        <message xml:lang="pt">É preciso autenticar-se para mudar o que o firewall deixa entrar</message>
+        <message xml:lang="es">Es necesario autenticarse para cambiar lo que el cortafuegos deja entrar</message>
+        <defaults><allow_any>auth_admin</allow_any><allow_inactive>auth_admin</allow_inactive><allow_active>auth_admin</allow_active></defaults>
+    </action>
+    <action id="@APP_ID@.off">
+        <description>Turn off the firewall</description>
+        <description xml:lang="pt">Desligar o firewall</description>
+        <description xml:lang="es">Desactivar el cortafuegos</description>
+        <message>Authentication is required to TURN OFF the firewall</message>
+        <message xml:lang="pt">É preciso autenticar-se para DESLIGAR o firewall</message>
+        <message xml:lang="es">Es necesario autenticarse para DESACTIVAR el cortafuegos</message>
+        <defaults><allow_any>auth_admin</allow_any><allow_inactive>auth_admin</allow_inactive><allow_active>auth_admin</allow_active></defaults>
+    </action>
+    <action id="@APP_ID@.read">
+        <description>See the rules that another user confirmed</description>
+        <description xml:lang="pt">Ver as regras que outro usuário confirmou</description>
+        <description xml:lang="es">Ver las reglas que confirmó otro usuario</description>
+        <message>Authentication is required to see the firewall rules of another user</message>
+        <message xml:lang="pt">É preciso autenticar-se para ver as regras do firewall de outro usuário</message>
+        <message xml:lang="es">Es necesario autenticarse para ver las reglas del cortafuegos de otro usuario</message>
+        <defaults><allow_any>auth_admin</allow_any><allow_inactive>auth_admin</allow_inactive><allow_active>auth_admin</allow_active></defaults>
+    </action>
+</policyconfig>
