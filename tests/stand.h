@@ -166,7 +166,7 @@ public:
             const QString unit = a.value(0).toString();
             if (name != u"GetUnit"_s)
                 units << name + u' ' + unit;
-            if (unit == u"vitro-firewall-back.timer"_s) {
+            if (unit == u"waldrich-firewall-back.timer"_s) {
                 if (noTimer && name == u"RestartUnit"_s)
                     return bus.send(m.createErrorReply(u"org.freedesktop.systemd1.NoSuchUnit"_s, u"no"_s));
                 if (name == u"RestartUnit"_s && !deadTimer)

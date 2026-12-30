@@ -1,0 +1,19 @@
+# Loads the rules that were confirmed in Waldrich Firewall, before there is a network. Nothing was confirmed: it does nothing.
+# "systemctl stop waldrich-firewall" takes the rules away until the computer starts again, "waldrich-firewall-engine off" for good.
+[Unit]
+Description=Waldrich Firewall
+Wants=network-pre.target
+Before=network-pre.target shutdown.target
+After=local-fs.target
+Conflicts=shutdown.target
+DefaultDependencies=no
+ConditionPathExists=/etc/waldrich-firewall/rules.json
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=@ENGINE_DIR@/waldrich-firewall-engine load
+ExecStop=@ENGINE_DIR@/waldrich-firewall-engine unload
+@SANDBOX@
+[Install]
+WantedBy=sysinit.target

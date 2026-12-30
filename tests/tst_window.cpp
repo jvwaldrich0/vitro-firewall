@@ -34,7 +34,7 @@ struct Glass { // the window, and somebody in front of it
     Glass()
     {
         engine->setInitialProperties({{u"desk"_s, QVariant::fromValue(desk.get())}});
-        engine->loadFromModule("VitroFirewall", "Main");
+        engine->loadFromModule("WaldrichFirewall", "Main");
         window = qobject_cast<QQuickWindow *>(engine->rootObjects().value(0));
         if (!window || !QTest::qWaitForWindowExposed(window))
             qFatal("no window");

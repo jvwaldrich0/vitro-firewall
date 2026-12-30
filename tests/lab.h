@@ -6,7 +6,7 @@
 // A cable leads to a second namespace, the other computers: 192.168.88.1 and fd00:88::1 at home, 203.0.113.50 and 2001:db8::50
 // on the internet.
 // Modules of the kernel are the only thing that is shared with the real computer. Rules that would make the kernel load one more
-// are tried where it is there already, or everywhere with VITRO_FIREWALL_MODULES=1 (in a virtual machine).
+// are tried where it is there already, or everywhere with WALDRICH_FIREWALL_MODULES=1 (in a virtual machine).
 
 #include "kernel.h"
 #include "nft.h"
@@ -81,7 +81,7 @@ inline bool enter()
 }
 
 // The kernel has it already, or this is a machine where it may load it
-inline bool has(const char *module) { return qEnvironmentVariableIsSet("VITRO_FIREWALL_MODULES") || access((QByteArray("/sys/module/") + module).constData(), F_OK) == 0; }
+inline bool has(const char *module) { return qEnvironmentVariableIsSet("WALDRICH_FIREWALL_MODULES") || access((QByteArray("/sys/module/") + module).constData(), F_OK) == 0; }
 
 // ---- The cable
 
@@ -372,4 +372,4 @@ inline bool udp(int door, const char *from, int port, int own = 0, const char *t
     QVERIFY(Lab::network() != Lab::outside);
 #define NEEDS_MODULE(name)                                                                                                                                                                                                                                                 \
     if (!Lab::has(name))                                                                                                                                                                                                                                                   \
-        QSKIP("needs the module " name ", and would make this kernel load it: run it in a virtual machine with VITRO_FIREWALL_MODULES=1");
+        QSKIP("needs the module " name ", and would make this kernel load it: run it in a virtual machine with WALDRICH_FIREWALL_MODULES=1");

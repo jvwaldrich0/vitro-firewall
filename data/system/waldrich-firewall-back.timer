@@ -1,5 +1,5 @@
 [Unit]
-Description=Vitro Firewall: the time to confirm a change
+Description=Waldrich Firewall: the time to confirm a change
 
 [Timer]
 OnActiveSec=20

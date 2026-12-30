@@ -76,7 +76,7 @@ private Q_SLOTS:
         QVERIFY(!QFile::exists(b.path("etc/rules.json"))); // nothing is kept yet
         QCOMPARE(b.ask("Confirm"), "done");
         QVERIFY(!b.stand.timer.isActive());
-        QVERIFY(b.stand.units.contains(u"StartUnit vitro-firewall.service"_s));
+        QVERIFY(b.stand.units.contains(u"StartUnit waldrich-firewall.service"_s));
         QTest::qWait(2300);
         QCOMPARE(tcp(Home, 22), 's');
         QCOMPARE(b.written().revision, 1);
@@ -340,7 +340,7 @@ private Q_SLOTS:
     {
         QCOMPARE(b.apply(wanted()), "trial");
         QCOMPARE(b.ask("Confirm"), "done");
-        QVERIFY(Nft::run("insert rule inet vitro_firewall input accept"));
+        QVERIFY(Nft::run("insert rule inet waldrich_firewall input accept"));
         QCOMPARE(b.state()[u"trouble"_s].toString(), u"altered"_s);
         QCOMPARE(b.state()[u"works"_s].toBool(), false);
         QCOMPARE(b.stand.run(u"load"_s), 0);

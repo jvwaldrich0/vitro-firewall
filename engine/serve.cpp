@@ -17,7 +17,7 @@ using namespace Fire;
 
 namespace
 {
-const char Path[] = "/Engine", Interface[] = NAME ".Engine", Back[] = "vitro-firewall-back.timer", Unit[] = "vitro-firewall.service";
+const char Path[] = "/Engine", Interface[] = NAME ".Engine", Back[] = "waldrich-firewall-back.timer", Unit[] = "waldrich-firewall.service";
 
 int64_t userOf(sd_bus_message *m)
 {
@@ -310,7 +310,7 @@ int Server::confirm(sd_bus_message *m, void *data, sd_bus_error *)
         return say(m, "write"); // and it goes back by itself
     s.m_guard.forget();
     s.m_systemd.unit("StopUnit", Back);
-    s.m_systemd.unit("StartUnit", Unit); // from now on "systemctl stop vitro-firewall" takes it away
+    s.m_systemd.unit("StartUnit", Unit); // from now on "systemctl stop waldrich-firewall" takes it away
     s.changed();
     return say(m, "done");
 }
@@ -438,7 +438,7 @@ int Server::run()
     sd_bus_detach_event(m_bus);
     sd_event_unref(m_event);
     if (r < 0)
-        fprintf(stderr, "vitro-firewall-engine: %s\n", strerror(-r));
+        fprintf(stderr, "waldrich-firewall-engine: %s\n", strerror(-r));
     return r < 0 ? 1 : 0;
 }
 }

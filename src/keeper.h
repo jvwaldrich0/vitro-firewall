@@ -14,7 +14,7 @@
 class Keeper : public QObject, protected QDBusContext
 {
     Q_OBJECT
-    Q_CLASSINFO("D-Bus Interface", "io.github.jvwaldrich0.VitroFirewall")
+    Q_CLASSINFO("D-Bus Interface", "lu.waldrich.Firewall")
 
 public:
     struct Pace { // milliseconds

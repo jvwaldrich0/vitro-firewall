@@ -41,8 +41,8 @@
     </message>
     <message>
         <location filename="../src/desk.cpp" line="382"/>
-        <source>KDE Connect and Vitro Connect: your devices won&apos;t find this computer in the network you are in now. Say that it is a home network, or let KDE Connect in, if you use them.</source>
-        <translation>KDE Connect y Vitro Connect: tus dispositivos no encontrarán este equipo en la red en la que estás ahora. Di que es la red de casa, o deja entrar a KDE Connect, si los usas.</translation>
+        <source>KDE Connect and Waldrich Connect: your devices won&apos;t find this computer in the network you are in now. Say that it is a home network, or let KDE Connect in, if you use them.</source>
+        <translation>KDE Connect y Waldrich Connect: tus dispositivos no encontrarán este equipo en la red en la que estás ahora. Di que es la red de casa, o deja entrar a KDE Connect, si los usas.</translation>
     </message>
     <message>
         <location filename="../src/desk.cpp" line="386"/>
@@ -208,8 +208,8 @@
     </message>
     <message>
         <location filename="../qml/FirewallPage.qml" line="58"/>
-        <source>%1 also decides what comes in. Vitro Firewall leaves it alone. What one of them keeps out stays out, whatever the other lets in, so use only one of them.</source>
-        <translation>%1 también decide qué entra. Vitro Firewall no lo toca. Lo que uno de ellos deja fuera queda fuera, aunque el otro lo deje entrar; por eso, usa solo uno.</translation>
+        <source>%1 also decides what comes in. Waldrich Firewall leaves it alone. What one of them keeps out stays out, whatever the other lets in, so use only one of them.</source>
+        <translation>%1 también decide qué entra. Waldrich Firewall no lo toca. Lo que uno de ellos deja fuera queda fuera, aunque el otro lo deje entrar; por eso, usa solo uno.</translation>
     </message>
     <message>
         <location filename="../qml/FirewallPage.qml" line="61"/>
@@ -542,8 +542,8 @@
     </message>
     <message>
         <location filename="../qml/Main.qml" line="69"/>
-        <source>These aren&apos;t rules of Vitro Firewall. Nothing was changed.</source>
-        <translation>Estas no son reglas de Vitro Firewall. No cambió nada.</translation>
+        <source>These aren&apos;t rules of Waldrich Firewall. Nothing was changed.</source>
+        <translation>Estas no son reglas de Waldrich Firewall. No cambió nada.</translation>
     </message>
     <message>
         <location filename="../qml/Main.qml" line="76"/>
@@ -1277,8 +1277,8 @@
     </message>
     <message>
         <location filename="../src/words.cpp" line="54"/>
-        <source>The part that runs as root doesn&apos;t answer. The journal of systemd says why: journalctl -u vitro-firewall-engine</source>
-        <translation>La parte que se ejecuta como root no responde. El registro de systemd dice por qué: journalctl -u vitro-firewall-engine</translation>
+        <source>The part that runs as root doesn&apos;t answer. The journal of systemd says why: journalctl -u waldrich-firewall-engine</source>
+        <translation>La parte que se ejecuta como root no responde. El registro de systemd dice por qué: journalctl -u waldrich-firewall-engine</translation>
     </message>
     <message>
         <location filename="../src/words.cpp" line="62"/>

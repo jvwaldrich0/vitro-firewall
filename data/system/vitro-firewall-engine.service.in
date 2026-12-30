@@ -1,8 +1,0 @@
-[Unit]
-Description=Vitro Firewall: changes the rules when an administrator agrees
-
-[Service]
-Type=dbus
-BusName=@APP_ID@.Engine
-ExecStart=@ENGINE_DIR@/vitro-firewall-engine serve
-@SANDBOX@

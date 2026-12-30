@@ -15,7 +15,7 @@ class Client : public QObject
 
 public:
     explicit Client(QObject *parent = nullptr);
-    static inline QString program = QStringLiteral(ENGINE_DIR "/vitro-firewall-engine"); // another one only in a test
+    static inline QString program = QStringLiteral(ENGINE_DIR "/waldrich-firewall-engine"); // another one only in a test
     using Done = std::function<void(const QString &)>; // "trial", "done", or what is in the way
 
     bool known() const { return m_known; } // it was asked, and answered or isn't there

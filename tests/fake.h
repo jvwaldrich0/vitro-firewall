@@ -11,7 +11,7 @@
 class Fake : public QObject, protected QDBusContext
 {
     Q_OBJECT
-    Q_CLASSINFO("D-Bus Interface", "io.github.jvwaldrich0.VitroFirewall.Engine")
+    Q_CLASSINFO("D-Bus Interface", "lu.waldrich.Firewall.Engine")
 
 public:
     QJsonObject state;

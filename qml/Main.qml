@@ -17,7 +17,7 @@ Window {
 
     flags: Qt.Window | Qt.FramelessWindowHint
     color: "transparent"
-    title: (pages.find(p => p.id === page)?.name ?? "") + " — Vitro Firewall"
+    title: (pages.find(p => p.id === page)?.name ?? "") + " — Firewall"
     width: 1080
     height: 740
     minimumWidth: 380
@@ -66,7 +66,7 @@ Window {
     Loader {
         id: reader
         active: false
-        sourceComponent: FileDialog { title: qsTr("Read rules"); currentFolder: window.documents; nameFilters: [qsTr("Rules (*.json)")]; onAccepted: window.desk.importFrom(selectedFile) ? window.toast(qsTr("Read. Look at them, and apply them.")) : window.toast(qsTr("These aren't rules of Vitro Firewall. Nothing was changed."), "error") }
+        sourceComponent: FileDialog { title: qsTr("Read rules"); currentFolder: window.documents; nameFilters: [qsTr("Rules (*.json)")]; onAccepted: window.desk.importFrom(selectedFile) ? window.toast(qsTr("Read. Look at them, and apply them.")) : window.toast(qsTr("These aren't rules of Firewall. Nothing was changed."), "error") }
     }
 
     Binding { target: window.desk; property: "watched"; value: eye.open }

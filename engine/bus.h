@@ -5,7 +5,7 @@
 
 #include <systemd/sd-bus.h>
 
-#define NAME "io.github.jvwaldrich0.VitroFirewall"
+#define NAME "lu.waldrich.Firewall"
 
 std::vector<Fire::Link> links(sd_bus *bus); // the interfaces and the connections that NetworkManager has on them
 int serve(sd_bus *bus, const Places &places); // the service, until nobody needs it for a while

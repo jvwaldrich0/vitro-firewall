@@ -379,7 +379,7 @@ QStringList Desk::risks(bool on) const
             closing << (door.owner.name.isEmpty() || door.owner.key.startsWith("user:"_L1) ? Words::port(door.udp, door.port) : u"%1 (%2)"_s.arg(door.owner.name, Words::port(door.udp, door.port)));
     }
     if (phone)
-        out << tr("KDE Connect and Vitro Connect: your devices won't find this computer in the network you are in now. Say that it is a home network, or let KDE Connect in, if you use them.");
+        out << tr("KDE Connect and Waldrich Connect: your devices won't find this computer in the network you are in now. Say that it is a home network, or let KDE Connect in, if you use them.");
     closing.removeDuplicates();
     if (!closing.isEmpty()) {
         const auto shown = closing.first(qMin<qsizetype>(8, closing.size()));

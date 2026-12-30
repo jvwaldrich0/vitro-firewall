@@ -2,8 +2,8 @@
 <!DOCTYPE policyconfig PUBLIC "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN"
  "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
 <policyconfig>
-    <vendor>Vitro</vendor>
-    <vendor_url>https://github.com/jvwaldrich0/vitro-firewall</vendor_url>
+    <vendor>Waldrich</vendor>
+    <vendor_url>https://github.com/jvwaldrich0/waldrich-firewall</vendor_url>
     <icon_name>@APP_ID@</icon_name>
     <action id="@APP_ID@.on">
         <description>Turn on the firewall</description>
