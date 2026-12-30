@@ -74,7 +74,7 @@ You can also close the way out, and let out only what you choose. The rules can 
 | | Runs as | Does |
 |---|---|---|
 | Window | you | Shows, asks. Never runs as root |
-| Service | you | The notices, and the switch in [Dynamic Island](https://github.com/jvwaldrich0/dynamic-island) |
+| Service | you | The notices, and the switch in [Waldrich Island](https://github.com/jvwaldrich0/waldrich-island) |
 | Engine | root, for some seconds | Five calls over D-Bus. It checks everything again, asks polkit for the password of an administrator for each change, writes the text of the rules itself, and ends |
 
 Nothing free, no name and no path from the window gets to nftables: only numbers, checked addresses and services of a fixed list. Other users of the computer see whether the firewall is on, and no more. The rules are in `/etc/waldrich-firewall`, for root only.
