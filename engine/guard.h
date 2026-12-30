@@ -7,13 +7,13 @@
 #include <optional>
 
 struct Places { // the same in every installation; only the tests have others
-    std::string etc = "/etc/vitro-firewall", run = "/run/vitro-firewall";
-    int trial = 20; // seconds, and the same in vitro-firewall-back.timer
+    std::string etc = "/etc/waldrich-firewall", run = "/run/waldrich-firewall";
+    int trial = 20; // seconds, and the same in waldrich-firewall-back.timer
     int idle = 15;
 };
 
 // What is in force, and what was confirmed.
-// /etc/vitro-firewall/rules.json is what the person confirmed: it is what counts after a trial, a crash and a restart.
+// /etc/waldrich-firewall/rules.json is what the person confirmed: it is what counts after a trial, a crash and a restart.
 // A trial is only in /run, which a restart empties. Whoever ends one, however late, loads what /etc says.
 class Guard
 {

@@ -195,7 +195,7 @@ private Q_SLOTS:
         const std::string text = table(Config::usual(), {});
         QVERIFY(text.find("flush") == text.npos && text.find("include") == text.npos);
         for (size_t at = text.find("table "); at != text.npos; at = text.find("table ", at + 1))
-            QCOMPARE(text.substr(at, 25), std::string("table inet vitro_firewall"));
+            QCOMPARE(text.substr(at, 28), std::string("table inet waldrich_firewall"));
         QVERIFY(text.find("hook input priority filter; policy drop;") != text.npos);
         QVERIFY(text.find("hook forward") == text.npos && text.find("hook prerouting") == text.npos); // containers go on
         QVERIFY(text.find("log") == text.npos);
@@ -241,7 +241,7 @@ private Q_SLOTS:
         const char drop[] = ",\"type\":\"filter\",\"hook\":\"input\",\"prio\":0,\"policy\":\"drop\"", accept[] = ",\"type\":\"filter\",\"hook\":\"input\",\"prio\":10,\"policy\":\"accept\"", forward[] = ",\"type\":\"filter\",\"hook\":\"forward\",\"prio\":0,\"policy\":\"drop\"";
         const auto rest = [](const std::string &inside) { return Nft::read("{\"nftables\":[{\"metainfo\":{}}," + inside + "]}"); };
         QCOMPARE(rest(chain("ip", "filter", "FORWARD", forward) + "," + chain("ip", "filter", "INPUT", accept)).others.size(), 0u); // as Docker leaves it
-        QCOMPARE(rest(chain("inet", "vitro_firewall", "input", drop)).others.size(), 0u);
+        QCOMPARE(rest(chain("inet", "waldrich_firewall", "input", drop)).others.size(), 0u);
         QCOMPARE(rest(chain("ip", "filter", "INPUT", drop)).others.at(0).name, std::string("ip filter"));
         QCOMPARE(rest(chain("inet", "firewalld", "filter_INPUT", accept)).others.at(0).name, std::string("firewalld"));
         QCOMPARE(rest(chain("ip", "filter", "ufw-before-input", "") + "," + chain("ip6", "filter", "ufw6-before-input", "")).others.size(), 1u);

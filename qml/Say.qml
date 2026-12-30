@@ -5,7 +5,7 @@ import QtQuick
 // What the pages say in the same words.
 QtObject {
     readonly property string engine: "./install.sh --engine"
-    readonly property string rescue: "sudo /usr/local/libexec/vitro-firewall/vitro-firewall-engine off"
+    readonly property string rescue: "sudo /usr/local/libexec/waldrich-firewall/waldrich-firewall-engine off"
     // A program that can't be seen is told by whose it is
     function program(item) {
         const key = item.program ?? "";

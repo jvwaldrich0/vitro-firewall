@@ -52,7 +52,7 @@ Q_SIGNALS:
 class Pages : public QObject // the window
 {
     Q_OBJECT
-    Q_CLASSINFO("D-Bus Interface", "io.github.jvwaldrich0.VitroFirewall.Window")
+    Q_CLASSINFO("D-Bus Interface", "lu.waldrich.Firewall.Window")
 public:
     QStringList shown;
 public Q_SLOTS:

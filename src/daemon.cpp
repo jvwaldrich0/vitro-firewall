@@ -14,20 +14,20 @@ using namespace Qt::StringLiterals;
 int main(int argc, char *argv[])
 {
     if (geteuid() == 0) {
-        fputs("vitro-firewalld doesn't run as root.\n", stderr);
+        fputs("waldrich-firewalld doesn't run as root.\n", stderr);
         return 1;
     }
     umask(0077);
     QCoreApplication app(argc, argv);
-    app.setApplicationName(u"vitro-firewalld"_s);
+    app.setApplicationName(u"waldrich-firewalld"_s);
     app.setApplicationVersion(QStringLiteral(APP_VERSION));
     QTranslator plurals, translator;
-    if (plurals.load(u":/i18n/vitro-firewall_en.qm"_s))
+    if (plurals.load(u":/i18n/waldrich-firewall_en.qm"_s))
         app.installTranslator(&plurals);
-    if (translator.load(QLocale(), u"vitro-firewall"_s, u"_"_s, u":/i18n"_s))
+    if (translator.load(QLocale(), u"waldrich-firewall"_s, u"_"_s, u":/i18n"_s))
         app.installTranslator(&translator);
     QCommandLineParser parser;
-    parser.setApplicationDescription(u"Tells the desktop whether the firewall works and who it kept out, for Vitro Firewall"_s);
+    parser.setApplicationDescription(u"Tells the desktop whether the firewall works and who it kept out, for Waldrich Firewall"_s);
     parser.addHelpOption();
     parser.addVersionOption();
     parser.process(app);

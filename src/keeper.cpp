@@ -261,7 +261,7 @@ void Keeper::notice(Kind kind, const QString &title, const QString &text, const 
 {
     auto call = QDBusMessage::createMethodCall(Bell, BellPath, Bell, u"Notify"_s);
     const QVariantMap hints{{u"desktop-entry"_s, QStringLiteral(APP_ID)}, {u"urgency"_s, QVariant::fromValue(uchar(urgency))}, {u"category"_s, u"network"_s}};
-    call << u"Vitro Firewall"_s << m_shown[kind] << QStringLiteral(APP_ID) << title << text.toHtmlEscaped() << actions << hints << stay;
+    call << u"Firewall"_s << m_shown[kind] << QStringLiteral(APP_ID) << title << text.toHtmlEscaped() << actions << hints << stay;
     auto *reply = new QDBusPendingCallWatcher(QDBusConnection::sessionBus().asyncCall(call, 10000), this);
     connect(reply, &QDBusPendingCallWatcher::finished, this, [this, reply, kind] {
         const QDBusPendingReply<uint> number = *reply;

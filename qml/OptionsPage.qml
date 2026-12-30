@@ -41,6 +41,6 @@ Page {
         title: qsTr("If the network is gone")
         Words { text: qsTr("A change that nobody confirms goes back by itself after 20 seconds, also when this window or the computer stops. If something is wrong later, press Ctrl+Alt+F3, sign in, and turn the firewall off:") }
         Command { app: page.app; text: Say.rescue }
-        Words { text: "Vitro Firewall " + Qt.application.version }
+        Words { text: "Firewall " + Qt.application.version }
     }
 }

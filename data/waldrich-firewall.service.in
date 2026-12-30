@@ -1,5 +1,5 @@
 [Unit]
-Description=Vitro Firewall: tells the desktop whether the firewall works, and who it kept out
+Description=Waldrich Firewall: tells the desktop whether the firewall works, and who it kept out
 PartOf=graphical-session.target
 After=graphical-session.target
 StartLimitIntervalSec=0
@@ -7,7 +7,7 @@ StartLimitIntervalSec=0
 [Service]
 Type=dbus
 BusName=@APP_ID@
-ExecStart=@CMAKE_INSTALL_FULL_BINDIR@/vitro-firewalld
+ExecStart=@CMAKE_INSTALL_FULL_BINDIR@/waldrich-firewalld
 Restart=always
 RestartSec=2
 Slice=background.slice

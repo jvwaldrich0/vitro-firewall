@@ -51,7 +51,7 @@ QString Words::trouble(const QString &word)
         return tr("It is turned off, but some of its rules are still in the kernel.");
     if (word == "quiet"_L1)
         return tr("It protects, but the kernel can't tell who was kept out. This often goes away when the computer starts again.");
-    return tr("The part that runs as root doesn't answer. The journal of systemd says why: journalctl -u vitro-firewall-engine");
+    return tr("The part that runs as root doesn't answer. The journal of systemd says why: journalctl -u waldrich-firewall-engine");
 }
 
 QString Words::failed(const QString &word)

@@ -9,7 +9,7 @@
 // What the person chose, without Qt: the window, the service and the part that runs as root read and check it with this same code.
 namespace Fire
 {
-inline constexpr char Table[] = "vitro_firewall";
+inline constexpr char Table[] = "waldrich_firewall";
 inline constexpr int LogGroup = 7119; // of NFLOG
 inline constexpr size_t MostText = 64 * 1024, MostRules = 200, MostNetworks = 200;
 

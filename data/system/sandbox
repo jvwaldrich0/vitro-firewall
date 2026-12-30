@@ -1,10 +1,10 @@
 # Root, but of all its powers only the one over the network
 CapabilityBoundingSet=CAP_NET_ADMIN
 NoNewPrivileges=yes
-RuntimeDirectory=vitro-firewall
+RuntimeDirectory=waldrich-firewall
 RuntimeDirectoryMode=0700
 RuntimeDirectoryPreserve=yes
-ConfigurationDirectory=vitro-firewall
+ConfigurationDirectory=waldrich-firewall
 ConfigurationDirectoryMode=0700
 UMask=0077
 ProtectSystem=strict

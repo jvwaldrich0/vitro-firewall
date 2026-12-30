@@ -17,7 +17,7 @@ using namespace Qt::StringLiterals;
 class Entrance : public QObject
 {
     Q_OBJECT
-    Q_CLASSINFO("D-Bus Interface", "io.github.jvwaldrich0.VitroFirewall.Window")
+    Q_CLASSINFO("D-Bus Interface", "lu.waldrich.Firewall.Window")
 
 public:
     using QObject::QObject;
@@ -32,21 +32,21 @@ Q_SIGNALS:
 int main(int argc, char *argv[])
 {
     if (geteuid() == 0) {
-        fputs("Vitro Firewall doesn't run as root. A small part of it does, and asks for the password itself.\n", stderr);
+        fputs("Waldrich Firewall doesn't run as root. A small part of it does, and asks for the password itself.\n", stderr);
         return 1;
     }
     QApplication app(argc, argv);
-    app.setOrganizationName(u"vitro-firewall"_s);
-    app.setApplicationName(u"vitro-firewall"_s);
+    app.setOrganizationName(u"waldrich-firewall"_s);
+    app.setApplicationName(u"waldrich-firewall"_s);
     app.setApplicationVersion(QStringLiteral(APP_VERSION));
     app.setDesktopFileName(QStringLiteral(APP_ID));
-    app.setApplicationDisplayName(u"Vitro Firewall"_s);
+    app.setApplicationDisplayName(u"Firewall"_s);
     app.setWindowIcon(QIcon::fromTheme(QStringLiteral(APP_ID), QIcon(u":/icon.svg"_s)));
 
     QTranslator plurals, translator;
-    if (plurals.load(u":/i18n/vitro-firewall_en.qm"_s)) // "1 rule", "2 rules"
+    if (plurals.load(u":/i18n/waldrich-firewall_en.qm"_s)) // "1 rule", "2 rules"
         app.installTranslator(&plurals);
-    if (translator.load(QLocale(), u"vitro-firewall"_s, u"_"_s, u":/i18n"_s))
+    if (translator.load(QLocale(), u"waldrich-firewall"_s, u"_"_s, u":/i18n"_s))
         app.installTranslator(&translator);
 
     QCommandLineParser parser;
@@ -68,7 +68,7 @@ int main(int argc, char *argv[])
     QQmlApplicationEngine engine;
     QObject::connect(&engine, &QQmlApplicationEngine::objectCreationFailed, &app, [] { QCoreApplication::exit(1); }, Qt::QueuedConnection);
     engine.setInitialProperties({{u"desk"_s, QVariant::fromValue(&desk)}});
-    engine.loadFromModule("VitroFirewall", "Main");
+    engine.loadFromModule("WaldrichFirewall", "Main");
     if (engine.rootObjects().isEmpty())
         return 1;
     const auto come = [&](const QString &page) { QMetaObject::invokeMethod(engine.rootObjects().constFirst(), "come", QVariant(page)); };

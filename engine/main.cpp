@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
-// The part of Vitro Firewall that runs as root. systemd starts it, never the window: "serve" is a service on the system bus that
+// The part of Waldrich Firewall that runs as root. systemd starts it, never the window: "serve" is a service on the system bus that
 // takes a configuration (numbers, addresses, names of a list), checks it, asks polkit, and writes the rules itself. No path,
 // command or text of anybody reaches nftables.
 #include "bus.h"
@@ -18,11 +18,11 @@ int main(int argc, char *argv[])
     for (const char *one : {"load", "back", "network", "unload", "off", "status"})
         known |= what == one;
     if (!known) {
-        fputs("usage: vitro-firewall-engine status | off\n", stderr);
+        fputs("usage: waldrich-firewall-engine status | off\n", stderr);
         return 2;
     }
     if (geteuid() != 0 || getuid() != 0) {
-        fputs("vitro-firewall-engine runs as root: systemd starts it.\n", stderr);
+        fputs("waldrich-firewall-engine runs as root: systemd starts it.\n", stderr);
         return 1;
     }
     const Places places;
@@ -34,7 +34,7 @@ int main(int argc, char *argv[])
     if (what != "serve")
         code = console(r < 0 ? nullptr : bus, places, what);
     else if (r < 0)
-        fprintf(stderr, "vitro-firewall-engine: no system bus: %s\n", strerror(-r));
+        fprintf(stderr, "waldrich-firewall-engine: no system bus: %s\n", strerror(-r));
     else
         code = serve(bus, places);
     sd_bus_flush_close_unref(bus);

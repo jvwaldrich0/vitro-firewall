@@ -55,7 +55,7 @@ Page {
         visible: (page.now.others ?? []).length > 0
         tint: Qt.alpha(Theme.warning, 0.4)
         title: qsTr("Another firewall works here too")
-        Words { text: qsTr("%1 also decides what comes in. Vitro Firewall leaves it alone. What one of them keeps out stays out, whatever the other lets in, so use only one of them.").arg((page.now.others ?? []).join(", ")) }
+        Words { text: qsTr("%1 also decides what comes in. Firewall leaves it alone. What one of them keeps out stays out, whatever the other lets in, so use only one of them.").arg((page.now.others ?? []).join(", ")) }
     }
     Card {
         title: qsTr("Networks")

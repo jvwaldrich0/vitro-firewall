@@ -2,7 +2,7 @@
 
 <img src="data/icon.svg" alt="" width="96">
 
-# Vitro Firewall
+# Waldrich Firewall
 
 **Decide who in the network gets to your computer, without the fear of locking yourself out. For KDE Plasma 6, in dark and light glass.**
 
@@ -35,7 +35,7 @@ Before a change the window tells you what you would lose: somebody connected by 
 And if the network is gone all the same, from a text console (`Ctrl+Alt+F3`):
 
 ```sh
-sudo /usr/local/libexec/vitro-firewall/vitro-firewall-engine off
+sudo /usr/local/libexec/waldrich-firewall/waldrich-firewall-engine off
 ```
 
 ## Home and public
@@ -50,7 +50,7 @@ If you like, a notice tells you who was kept out: the port, the address, and the
 
 ## Rules
 
-From the start your rules let in KDE Connect and [Vitro Connect](https://github.com/jvwaldrich0/vitro-connect), the finding of devices (mDNS) and ping, all from the local network at home. Everything else from outside is closed, and everything you begin is open. Blocking counts more than letting in, whatever the order. A rule is about new connections: one that already stands may go on until it ends.
+From the start your rules let in KDE Connect and [Waldrich Connect](https://github.com/jvwaldrich0/waldrich-connect), the finding of devices (mDNS) and ping, all from the local network at home. Everything else from outside is closed, and everything you begin is open. Blocking counts more than letting in, whatever the order. A rule is about new connections: one that already stands may go on until it ends.
 
 A rule is about a known service or a port or range, TCP and UDP, IPv4 and IPv6, in or out. What always works, because the network needs it: connections that you began, neighbours and routers of IPv6, error messages, and DHCP.
 
@@ -77,7 +77,7 @@ You can also close the way out, and let out only what you choose. The rules can 
 | Service | you | The notices, and the switch in [Dynamic Island](https://github.com/jvwaldrich0/dynamic-island) |
 | Engine | root, for some seconds | Five calls over D-Bus. It checks everything again, asks polkit for the password of an administrator for each change, writes the text of the rules itself, and ends |
 
-Nothing free, no name and no path from the window gets to nftables: only numbers, checked addresses and services of a fixed list. Other users of the computer see whether the firewall is on, and no more. The rules are in `/etc/vitro-firewall`, for root only.
+Nothing free, no name and no path from the window gets to nftables: only numbers, checked addresses and services of a fixed list. Other users of the computer see whether the firewall is on, and no more. The rules are in `/etc/waldrich-firewall`, for root only.
 
 A damaged or changed file of rules doesn't leave you bare or without a network: the way in is closed, the way out open, the unit of systemd fails, and the window says so.
 
@@ -89,8 +89,8 @@ You need Qt 6.9 or later, KWindowSystem 6, KConfig 6, nftables, jansson, systemd
 
 ```sh
 sudo pacman -S --needed base-devel git cmake qt6-declarative qt6-svg qt6-tools kwindowsystem kconfig nftables jansson
-git clone https://github.com/jvwaldrich0/vitro-firewall
-cd vitro-firewall
+git clone https://github.com/jvwaldrich0/waldrich-firewall
+cd waldrich-firewall
 ./install.sh
 ./install.sh --engine   # the part that runs as root; asks for your password, and turns nothing on
 ```
@@ -98,11 +98,11 @@ cd vitro-firewall
 The first installs for your user only, in `~/.local`. Without the second you see the programs that listen, and nothing is protected. `./install.sh --remove-engine` takes the rules, the units and everything of root away, and `./install.sh --remove` the rest.
 
 ```sh
-vitro-firewall                         # the window
-vitro-firewall --page programs         # or firewall, rules, options
-sudo /usr/local/libexec/vitro-firewall/vitro-firewall-engine status
-sudo systemctl stop vitro-firewall     # no rules until the computer starts again
-sudo nft list table inet vitro_firewall
+waldrich-firewall                         # the window
+waldrich-firewall --page programs         # or firewall, rules, options
+sudo /usr/local/libexec/waldrich-firewall/waldrich-firewall-engine status
+sudo systemctl stop waldrich-firewall     # no rules until the computer starts again
+sudo nft list table inet waldrich_firewall
 ```
 
 ## Keyboard
