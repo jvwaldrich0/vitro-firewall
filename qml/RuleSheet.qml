@@ -14,7 +14,7 @@ Sheet {
     glyph: rule.allow ? (out ? "upload" : "download") : "block"
     tint: rule.allow ? Theme.good : Theme.danger
     title: rule.index < 0 ? qsTr("New rule") : qsTr("Edit rule")
-    cardWidth: 500
+    cardWidth: Theme.px(500)
     first: service ? null : ports.input
     onDismissed: app.rest()
     onAccepted: save()
@@ -34,7 +34,7 @@ Sheet {
         open = false;
         app.rest();
     }
-    component Head: Text { width: parent.width; textFormat: Text.PlainText; color: Theme.dim; font { pixelSize: 11; weight: Font.DemiBold } topPadding: 4 }
+    component Head: Text { width: parent.width; textFormat: Text.PlainText; color: Theme.dim; font { pixelSize: Theme.px(11); weight: Font.DemiBold } topPadding: 4 }
     component Pick: Chip { enter: false; tint: Theme.accent; Accessible.checkable: true; Accessible.checked: set }
 
     Flow {
@@ -42,7 +42,7 @@ Sheet {
         spacing: 6
         Pick { glyph: "check"; text: sheet.out ? qsTr("Let out") : qsTr("Let in"); tint: Theme.good; set: sheet.rule.allow === true; onClicked: sheet.set({ allow: true }) }
         Pick { glyph: "block"; text: sheet.out ? qsTr("Don't let out") : qsTr("Keep out"); tint: Theme.danger; set: sheet.rule.allow === false; onClicked: sheet.set({ allow: false }) }
-        Item { width: 10; height: 28 }
+        Item { width: 10; height: Theme.px(28) }
         Pick { glyph: "download"; text: qsTr("From the network"); set: !sheet.out; onClicked: sheet.set({ out: false }) }
         Pick { glyph: "upload"; text: qsTr("From this computer"); set: sheet.out; onClicked: sheet.set({ out: true }) }
     }

@@ -45,7 +45,7 @@ file(GLOB QML_FILES RELATIVE ${CMAKE_SOURCE_DIR} CONFIGURE_DEPENDS qml/*.qml)
 set_source_files_properties(qml/Theme.qml qml/Say.qml PROPERTIES QT_QML_SINGLETON_TYPE TRUE)
 qt_add_library(window STATIC)
 qt_add_qml_module(window URI WaldrichFirewall OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/WaldrichFirewall
-    SOURCES src/desk.h src/desk.cpp src/rows.h src/rows.cpp src/eye.h src/eye.cpp src/frame.h src/frame.cpp src/mark.h src/mark.cpp
+    SOURCES src/desk.h src/desk.cpp src/rows.h src/rows.cpp src/eye.h src/eye.cpp src/desktop.h src/desktop.cpp src/frame.h src/frame.cpp src/mark.h src/mark.cpp
     QML_FILES ${QML_FILES})
 target_link_libraries(window PUBLIC core Qt6::Concurrent Qt6::Quick Qt6::Svg Qt6::Widgets KF6::WindowSystem)
 target_include_directories(window PUBLIC src)
@@ -74,6 +74,10 @@ if(TARGET Qt6::Test)
         set_tests_properties(${name} PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen;QT_QUICK_BACKEND=software;DBUS_SYSTEM_BUS_ADDRESS=unix:path=/nonexistent" TIMEOUT 300)
         list(APPEND OURS tst_${name})
     endforeach()
+    qt_add_executable(tst_look EXCLUDE_FROM_ALL tests/tst_look.cpp src/desktop.h src/desktop.cpp)
+    list(APPEND OURS tst_look)
+    target_link_libraries(tst_look PRIVATE Qt6::Gui Qt6::Qml Qt6::Test KF6::ConfigCore)
+    add_test(NAME look COMMAND dbus-run-session -- $<TARGET_FILE:tst_look>) # on a bus of its own, away from the desktop
 endif()
 foreach(target ${OURS})
     target_include_directories(${target} PRIVATE src)

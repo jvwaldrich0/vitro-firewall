@@ -18,19 +18,19 @@ Page {
             spacing: 16
             Rectangle {
                 id: shield
-                width: 60
-                height: 60
+                width: Theme.px(60)
+                height: width
                 radius: 20
                 color: Qt.alpha(page.tint, 0.18)
                 Behavior on color { ColorAnimation { duration: Theme.calm } }
-                Glyph { anchors.centerIn: parent; size: 34; name: "shield"; color: page.tint; opacity: page.kind === "on" || page.kind === "trial" ? 1 : 0.55 }
-                Glyph { visible: name !== ""; anchors.centerIn: parent; size: 17; name: page.kind === "on" ? "check" : page.kind === "off" || page.kind === "missing" ? "close" : ""; color: Theme.dark ? "#101012" : "#ffffff" }
+                Glyph { anchors.centerIn: parent; size: Theme.px(34); name: "shield"; color: page.tint; opacity: page.kind === "on" || page.kind === "trial" ? 1 : 0.55 }
+                Glyph { visible: name !== ""; anchors.centerIn: parent; size: Theme.px(17); name: page.kind === "on" ? "check" : page.kind === "off" || page.kind === "missing" ? "close" : ""; color: Theme.dark ? "#101012" : "#ffffff" }
             }
             Column {
                 width: parent.width - shield.width - 16
                 anchors.verticalCenter: parent.verticalCenter
                 spacing: 4
-                Text { objectName: "title"; textFormat: Text.PlainText; width: parent.width; wrapMode: Text.Wrap; color: Theme.text; font { pixelSize: 20; weight: Font.DemiBold } text: ({ asking: qsTr("Looking…"), missing: qsTr("Nothing is protected yet"), silent: qsTr("It isn't known whether anything is protected"), broken: qsTr("The firewall isn't protecting"), trial: page.now.on ? qsTr("The firewall is on trial") : "", on: qsTr("The firewall is on"), off: qsTr("The firewall is off") })[page.kind] }
+                Text { objectName: "title"; textFormat: Text.PlainText; width: parent.width; wrapMode: Text.Wrap; color: Theme.text; font { pixelSize: Theme.px(20); weight: Font.DemiBold } text: ({ asking: qsTr("Looking…"), missing: qsTr("Nothing is protected yet"), silent: qsTr("It isn't known whether anything is protected"), broken: qsTr("The firewall isn't protecting"), trial: page.now.on ? qsTr("The firewall is on trial") : "", on: qsTr("The firewall is on"), off: qsTr("The firewall is off") })[page.kind] }
                 Words { text: ({ asking: "", missing: qsTr("The part of this app that runs as root isn't installed. Install it from the folder of the app. It asks for your password, and turns nothing on:"), silent: page.now.said, broken: page.now.said, trial: page.now.mine ? qsTr("Look whether everything still works, and answer.") : qsTr("Another window or the notice of the desktop waits for the answer. Without one it goes back by itself."), on: page.now.said || qsTr("From the network only comes in what your rules let in. What you begin yourself works as always."), off: qsTr("Whoever is in the same network gets to every program that waits for connections.") })[page.kind] }
             }
         }
