@@ -7,7 +7,7 @@ Item {
     required property var app
     readonly property var desk: app.desk
     readonly property Item home: list.count ? list : add
-    readonly property bool wide: width > 560
+    readonly property bool wide: width > Theme.px(560)
 
     function edit(item) { app.edit(item); }
     function menu(item, at) {
@@ -37,7 +37,7 @@ Item {
         onActiveFocusChanged: if (activeFocus && currentIndex < 0 && count) currentIndex = 0
         Keys.onReturnPressed: if (page.app.editable && currentIndex >= 0) page.edit(model.at(currentIndex))
         Keys.onDeletePressed: if (page.app.editable && currentIndex >= 0) page.desk.remove(model.at(currentIndex).index)
-        Keys.onMenuPressed: if (page.app.editable && currentIndex >= 0) page.menu(model.at(currentIndex), currentItem.mapToItem(null, 60, 36))
+        Keys.onMenuPressed: if (page.app.editable && currentIndex >= 0) page.menu(model.at(currentIndex), currentItem.mapToItem(null, 60, Theme.px(36)))
         delegate: Rectangle {
             id: row
             required property var item
@@ -54,13 +54,13 @@ Item {
             Accessible.name: title.text + ", " + note.text
             Accessible.onPressAction: if (page.app.editable) page.edit(item)
             MouseArea { id: area; anchors.fill: parent; hoverEnabled: true; enabled: page.app.editable; acceptedButtons: Qt.LeftButton | Qt.RightButton; onClicked: mouse => { list.currentIndex = row.index; list.forceActiveFocus(); mouse.button === Qt.RightButton ? page.menu(row.item, mapToItem(null, mouse.x, mouse.y)) : page.edit(row.item); } }
-            Rectangle { id: mark; x: 12; anchors.verticalCenter: parent.verticalCenter; width: 32; height: 32; radius: 11; color: Qt.alpha(row.tint, 0.16); Glyph { anchors.centerIn: parent; size: 18; name: row.item.allow ? (row.item.out ? "upload" : "download") : "block"; color: row.tint } }
+            Rectangle { id: mark; x: 12; anchors.verticalCenter: parent.verticalCenter; width: Theme.px(32); height: width; radius: 11; color: Qt.alpha(row.tint, 0.16); Glyph { anchors.centerIn: parent; size: Theme.px(18); name: row.item.allow ? (row.item.out ? "upload" : "download") : "block"; color: row.tint } }
             Column {
                 id: words
                 anchors { left: mark.right; leftMargin: 12; right: more.left; rightMargin: 8; verticalCenter: parent.verticalCenter }
                 spacing: 2
-                Text { id: title; width: parent.width; elide: Text.ElideRight; textFormat: Text.PlainText; color: Theme.text; font { pixelSize: 13; weight: Font.DemiBold } text: (row.item.out ? (row.item.allow ? qsTr("Let out: %1") : qsTr("Don't let out: %1")) : row.item.allow ? qsTr("Let in: %1") : qsTr("Keep out: %1")).arg(row.item.name) }
-                Text { id: note; width: parent.width; wrapMode: Text.Wrap; textFormat: Text.PlainText; color: Theme.dim; font.pixelSize: 11; text: [Say.where(row.item) + ", " + Say.from(row.item), row.item.spans, !row.item.out && row.item.spans && !row.item.waits ? qsTr("nothing listens there now") : ""].filter(t => t).join("  ·  ") }
+                Text { id: title; width: parent.width; elide: Text.ElideRight; textFormat: Text.PlainText; color: Theme.text; font { pixelSize: Theme.px(13); weight: Font.DemiBold } text: (row.item.out ? (row.item.allow ? qsTr("Let out: %1") : qsTr("Don't let out: %1")) : row.item.allow ? qsTr("Let in: %1") : qsTr("Keep out: %1")).arg(row.item.name) }
+                Text { id: note; width: parent.width; wrapMode: Text.Wrap; textFormat: Text.PlainText; color: Theme.dim; font.pixelSize: Theme.px(11); text: [Say.where(row.item) + ", " + Say.from(row.item), row.item.spans, !row.item.out && row.item.spans && !row.item.waits ? qsTr("nothing listens there now") : ""].filter(t => t).join("  ·  ") }
             }
             GlyphButton { id: more; visible: page.app.editable; anchors { right: parent.right; rightMargin: 10; verticalCenter: parent.verticalCenter } activeFocusOnTab: false; glyph: "delete"; label: qsTr("Remove"); onClicked: page.desk.remove(row.item.index) }
         }
@@ -70,7 +70,7 @@ Item {
         visible: list.visible && list.count === 0
         anchors.centerIn: parent
         spacing: 10
-        Glyph { anchors.horizontalCenter: parent.horizontalCenter; size: 40; name: "lock"; color: Theme.faint }
-        Text { textFormat: Text.PlainText; text: qsTr("No rule: nobody gets in"); color: Theme.dim; font.pixelSize: 13 }
+        Glyph { anchors.horizontalCenter: parent.horizontalCenter; size: Theme.px(40); name: "lock"; color: Theme.faint }
+        Text { textFormat: Text.PlainText; text: qsTr("No rule: nobody gets in"); color: Theme.dim; font.pixelSize: Theme.px(13) }
     }
 }

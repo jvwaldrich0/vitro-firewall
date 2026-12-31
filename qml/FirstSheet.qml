@@ -10,7 +10,7 @@ Sheet {
     readonly property var here: desk.nets.filter(n => n.here && n.id)
     glyph: "shield"
     title: qsTr("Turn on the firewall")
-    cardWidth: 520
+    cardWidth: Theme.px(520)
     onDismissed: app.rest()
     function begin() {
         const all = {};
@@ -19,7 +19,7 @@ Sheet {
         picks = all;
         open = true;
     }
-    Words { visible: sheet.here.length > 0; color: Theme.text; font.pixelSize: 13; text: qsTr("Where are you? At home your phone and the other computers find this one. In a public network nobody does.") }
+    Words { visible: sheet.here.length > 0; color: Theme.text; font.pixelSize: Theme.px(13); text: qsTr("Where are you? At home your phone and the other computers find this one. In a public network nobody does.") }
     Repeater {
         model: sheet.here
         Line {
